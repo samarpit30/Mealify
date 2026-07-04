@@ -1,0 +1,2 @@
+# Ignore private config file containing secret keys
+config.js

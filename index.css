@@ -1,0 +1,770 @@
+/* ==========================================
+   PrepDay Main Stylesheet (Vanilla CSS)
+   Aesthetic: Premium, Dark Mode, Gemini-Inspired
+   ========================================== */
+
+/* 1. Global Reset & Variables */
+:root {
+  /* HSL Color Palette (Gemini Inspired) */
+  --bg-primary: #12131a;
+  --bg-secondary: #1a1c24;
+  --bg-surface: #222530;
+  --bg-surface-elevated: #2c2f3d;
+  
+  --text-primary: #f0f4f9;
+  --text-secondary: #9aa0a6;
+  --text-muted: #5f6368;
+  
+  --accent-blue: #8ab4f8;
+  --accent-purple: #c58af9;
+  --accent-green: #81c995;
+  --accent-red: #f28b82;
+  --accent-amber: #fdd663;
+
+  /* Gradients */
+  --gradient-gemini: linear-gradient(135deg, #4285f4 0%, #9b51e0 50%, #e040fb 100%);
+  --gradient-glow: radial-gradient(circle, rgba(138, 180, 248, 0.15) 0%, rgba(26, 28, 36, 0) 70%);
+
+  /* Borders & Shadows */
+  --border-glow: 1px solid rgba(255, 255, 255, 0.08);
+  --border-active: 1px solid rgba(138, 180, 248, 0.4);
+  --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glow: 0 0 15px rgba(138, 180, 248, 0.2);
+
+  /* Layout Scales */
+  --nav-height: 72px;
+  --header-height: 140px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Main Mobile Wrapper Shell */
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  max-height: 920px;
+  background-color: var(--bg-secondary);
+  border-left: var(--border-glow);
+  border-right: var(--border-glow);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 3. Top Header Bar */
+.app-header {
+  padding: 20px 24px;
+  background-color: var(--bg-secondary);
+  border-bottom: var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.brand-glow {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-gemini);
+  filter: blur(12px);
+  opacity: 0.6;
+  left: -10px;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.brand h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(120deg, #fff 40%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.user-greeting {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Budget Gauge Component */
+.budget-gauge {
+  background: rgba(255, 255, 255, 0.02);
+  border: var(--border-glow);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.budget-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.budget-label {
+  color: var(--text-secondary);
+}
+
+.budget-values {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-primary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-gemini);
+  width: 0%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px rgba(138, 180, 248, 0.5);
+}
+
+.budget-status-text {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* 4. Main Content Viewport */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  position: relative;
+}
+
+/* Scrollbars styling for viewport */
+.app-main::-webkit-scrollbar {
+  width: 4px;
+}
+.app-main::-webkit-scrollbar-thumb {
+  background-color: var(--bg-surface-elevated);
+  border-radius: 2px;
+}
+
+/* 5. Bottom Navigation Bar */
+.app-nav {
+  height: var(--nav-height);
+  background-color: var(--bg-surface);
+  border-top: var(--border-glow);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 12px;
+  z-index: 10;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 72px;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s ease, stroke 0.2s ease;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.nav-item.active {
+  color: var(--accent-blue);
+}
+
+.nav-item.active .nav-icon {
+  transform: translateY(-2px);
+  stroke: var(--accent-blue);
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 32px;
+  height: 3px;
+  background: var(--gradient-gemini);
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  box-shadow: var(--shadow-glow);
+}
+
+/* 6. General Subview Classes */
+.view-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Checklist Elements */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+/* Timeline Vertical Connector Line */
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  z-index: 1;
+}
+
+.task-card {
+  background-color: var(--bg-surface);
+  border: var(--border-glow);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Task Check Indicator (Three States) */
+.state-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 3-State Styling Rules */
+.state-indicator.not-touched {
+  border: 2px solid var(--text-muted);
+  background: transparent;
+}
+
+.state-indicator.in-progress {
+  border: 2px dashed var(--accent-purple);
+  background: rgba(197, 138, 249, 0.08);
+  animation: rotateDashed 4s linear infinite;
+}
+
+@keyframes rotateDashed {
+  to { transform: rotate(360deg); }
+}
+
+.state-indicator.completed {
+  border: 2px solid var(--accent-green);
+  background: var(--accent-green);
+  color: var(--bg-primary);
+}
+
+.state-indicator.completed svg {
+  display: block;
+}
+
+.state-indicator svg {
+  display: none;
+  width: 14px;
+  height: 14px;
+  stroke: var(--bg-primary);
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  transition: all 0.2s ease;
+}
+
+.task-card.completed .task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.task-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.task-meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  align-self: center;
+}
+
+/* Nested Detail Overlay Panel */
+.detail-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detail-overlay.active {
+  transform: translateX(0);
+}
+
+.overlay-header {
+  padding: 20px 24px;
+  border-bottom: var(--border-glow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--bg-surface);
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.btn-back:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.overlay-title h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.overlay-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Sub-steps Checklist styling */
+.steps-section h3, .sub-section h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-blue);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.step-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  transition: all 0.2s ease;
+}
+
+.step-checkbox.checked {
+  border-color: var(--accent-blue);
+  background-color: var(--accent-blue);
+}
+
+.step-checkbox svg {
+  display: none;
+  width: 12px;
+  height: 12px;
+  stroke: var(--bg-primary);
+}
+
+.step-checkbox.checked svg {
+  display: block;
+}
+
+.step-text {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.4;
+  transition: all 0.2s ease;
+}
+
+.step-checkbox.checked + .step-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Substitutions Component UI */
+.sub-card {
+  background: var(--bg-surface);
+  border: var(--border-glow);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sub-original {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.sub-swap-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.btn-swap {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--accent-purple);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-swap.active {
+  background-color: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: var(--bg-primary);
+}
+
+/* Settings Form elements */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-control {
+  background-color: var(--bg-surface);
+  border: var(--border-glow);
+  border-radius: 10px;
+  color: var(--text-primary);
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+/* Chat Screen UI */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 520px;
+  position: relative;
+}
+
+.chat-history {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-bottom: 80px;
+}
+
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border-radius: 14px;
+  max-width: 85%;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.chat-msg.user {
+  background-color: var(--accent-blue);
+  color: var(--bg-primary);
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+  font-weight: 500;
+}
+
+.chat-msg.ai {
+  background-color: var(--bg-surface);
+  border: var(--border-glow);
+  color: var(--text-primary);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.chat-input-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  background-color: var(--bg-secondary);
+  padding: 12px 0 0 0;
+}
+
+.chat-input-bar input {
+  flex: 1;
+}
+
+.btn-send {
+  background: var(--gradient-gemini);
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.2s ease;
+}
+
+.btn-send:active {
+  transform: scale(0.95);
+}
+
+.btn-send svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* CRUD Editor Table/Rows UI */
+.editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editor-card {
+  background-color: var(--bg-surface);
+  border: var(--border-glow);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editor-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.editor-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action-icon {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-action-icon:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-action-icon.delete:hover {
+  color: var(--accent-red);
+}
+
+.btn-action-icon.edit:hover {
+  color: var(--accent-blue);
+}
+
+.btn-primary {
+  background-color: var(--bg-surface-elevated);
+  border: var(--border-glow);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-blue);
+  color: var(--bg-primary);
+}
+
+/* Loading indicators */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.loading-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-secondary);
+  border-radius: 50%;
+  animation: loadingWave 1.2s infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes loadingWave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
